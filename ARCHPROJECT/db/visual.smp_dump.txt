@@ -1,0 +1,10 @@
+
+State Machine - |whack_a_digit_top|visual:u_visual|snd_mode
+Name snd_mode.SND_CHIME_3 snd_mode.SND_CHIME_2 snd_mode.SND_CHIME_1 snd_mode.SND_CHIRP_2 snd_mode.SND_CHIRP_1 snd_mode.SND_TONE snd_mode.SND_OFF 
+snd_mode.SND_OFF 0 0 0 0 0 0 0 
+snd_mode.SND_TONE 0 0 0 0 0 1 1 
+snd_mode.SND_CHIRP_1 0 0 0 0 1 0 1 
+snd_mode.SND_CHIRP_2 0 0 0 1 0 0 1 
+snd_mode.SND_CHIME_1 0 0 1 0 0 0 1 
+snd_mode.SND_CHIME_2 0 1 0 0 0 0 1 
+snd_mode.SND_CHIME_3 1 0 0 0 0 0 1 

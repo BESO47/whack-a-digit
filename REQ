@@ -1,0 +1,73 @@
+. Title & Difficulty Screen (PLAY)
+What you see: The 7-segment display reads PLAY, and 2 LEDs light up (default Medium difficulty).
+What you do:
+Press S1 (leftmost button) to change the difficulty. Each press makes a short beep and changes how many LEDs are lit:
+1 LED lit (Easy): You have 1.5 seconds to hit each target.
+2 LEDs lit (Medium): You have 0.9 seconds to hit each target.
+3 LEDs lit (Hard): You have 0.6 seconds to hit each target.
+4 LEDs lit (Extreme): You have 0.4 seconds to hit each target.
+Press S2, S3, or S4 to start the game! (You will hear a start beep.)
+2. The Wait (Anti-Cheat Pause)
+What you see: All 4 digits and all 4 LEDs go completely blank/off.
+What happens: The FPGA waits a random time between 0.5 and 1.5 seconds so you can't predict when the target will appear.
+No cheating: If you try to press or spam any button before the target appears, the buzzer makes a low warning buzz and resets the random wait timer!
+3. Hit the Target! (8 Rounds)
+What you see: Suddenly, the letter H pops up on one random digit of the 7-segment display, and the matching LED lights up at the same time (Left = S1, 2nd = S2, 3rd = S3, Right = S4).
+What happens behind the scenes: An internal timer starts counting up in milliseconds (0000, 0001, 0002...).
+3 possible outcomes:
+You press the matching button in time:
+Buzzer plays a high happy chirp.
+All 4 LEDs flash ON, and the screen shows your exact reaction time in milliseconds for 0.65 seconds (e.g., 0245 = 0.245 seconds).
+You press the wrong button (or mash multiple buttons):
+Buzzer plays a low error buzz.
+Screen shows Err for 0.65 seconds.
+You are too slow (timeout):
+Buzzer plays a low error buzz.
+Screen shows Err for 0.65 seconds.
+This repeats for 8 rounds total.
+4. Game Over & Results Screen
+After round 8, the buzzer plays a finish chime and all 4 LEDs light up (if you hit at least 1 target).
+What you see: The screen shows your total score out of 8—for example, H-06 (6 hits out of 8).
+What you can do:
+Press S1 to switch back and forth between your Score (H-06) and your Fastest Hit Time of that game in milliseconds (for example, 0189 ms, or ---- if you got 0 hits).
+Press S2, S3, or S4 to start a new game right away.
+Press the RESET button on the left side of the board at any time to go back to the PLAY menu.
+
+--------------------------------------------------------------------------------------------------
+
+When you upload this code to your FPGA board, it turns your kit into a Whack-a-Mole style reaction speed game called "Whack-a-Digit."
+Here is exactly what happens step-by-step from the moment you power it on:
+1. Title & Difficulty Screen (PLAY)
+What you see: The 7-segment display reads PLAY, and 2 LEDs light up (default Medium difficulty).
+What you do:
+Press S1 (leftmost button) to change the difficulty. Each press makes a short beep and changes how many LEDs are lit:
+1 LED lit (Easy): You have 1.5 seconds to hit each target.
+2 LEDs lit (Medium): You have 0.9 seconds to hit each target.
+3 LEDs lit (Hard): You have 0.6 seconds to hit each target.
+4 LEDs lit (Extreme): You have 0.4 seconds to hit each target.
+Press S2, S3, or S4 to start the game! (You will hear a start beep.)
+2. The Wait (Anti-Cheat Pause)
+What you see: All 4 digits and all 4 LEDs go completely blank/off.
+What happens: The FPGA waits a random time between 0.5 and 1.5 seconds so you can't predict when the target will appear.
+No cheating: If you try to press or spam any button before the target appears, the buzzer makes a low warning buzz and resets the random wait timer!
+3. Hit the Target! (8 Rounds)
+What you see: Suddenly, the letter H pops up on one random digit of the 7-segment display, and the matching LED lights up at the same time (Left = S1, 2nd = S2, 3rd = S3, Right = S4).
+What happens behind the scenes: An internal timer starts counting up in milliseconds (0000, 0001, 0002...).
+3 possible outcomes:
+You press the matching button in time:
+Buzzer plays a high happy chirp.
+All 4 LEDs flash ON, and the screen shows your exact reaction time in milliseconds for 0.65 seconds (e.g., 0245 = 0.245 seconds).
+You press the wrong button (or mash multiple buttons):
+Buzzer plays a low error buzz.
+Screen shows Err for 0.65 seconds.
+You are too slow (timeout):
+Buzzer plays a low error buzz.
+Screen shows Err for 0.65 seconds.
+This repeats for 8 rounds total.
+4. Game Over & Results Screen
+After round 8, the buzzer plays a finish chime and all 4 LEDs light up (if you hit at least 1 target).
+What you see: The screen shows your total score out of 8—for example, H-06 (6 hits out of 8).
+What you can do:
+Press S1 to switch back and forth between your Score (H-06) and your Fastest Hit Time of that game in milliseconds (for example, 0189 ms, or ---- if you got 0 hits).
+Press S2, S3, or S4 to start a new game right away.
+Press the RESET button on the left side of the board at any time to go back to the PLAY menu.
